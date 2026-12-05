@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>くう | 自己紹介</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Yomogi&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: のんびり、ちょっといたずら。レアキャラが顔を出すスケッチブック
+   IDEA: 色鉛筆のスケッチブック。描いた円がシャボン玉になり、インクがはじけてページが開く
+   PICTURE: ヘッダーの色鉛筆画＋泡の中のアイコン、インクを撃つキャラ
+   COLOUR/TYPE: 紙色の地、パーカーの紺インク、泡の水色とジャケットの藤色、星の黄色 / Zen Maru Gothic＋手書きの Yomogi
+   LAYOUT: 縦1列（スマホ基準）、最大 760px。カードは紙に貼ったように少し傾ける */
+:root{color-scheme:light dark;--bg:light-dark(#f3e5cc,#161a2e);--ink:light-dark(#1f2550,#f2e7d2);--sub:light-dark(#5b5f80,#b9b4c8);--card:light-dark(#fffaf0,#21263f);--line:light-dark(#e3d2b2,#343a5c);--navy:#2b3c8c;--aqua:#7cc6f0;--lilac:#a682da;--star:#f0b434}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hand{font-family:Yomogi,"Zen Maru Gothic",cursive}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#op{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:hidden;cursor:pointer;transition:opacity .55s ease,visibility .55s}
+#op .stage{position:absolute;left:50%;top:40%;width:min(58vw,260px);aspect-ratio:1;translate:-50% -50%}
+#op .pencil{position:absolute;inset:-8%;width:116%;height:116%;overflow:visible}
+#op .pencil path{fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s ease-in-out forwards}
+#op .pencil path+path{stroke-width:1.4;opacity:.6;animation-delay:.12s}
+#op .pencil{animation:fade .35s ease 1s forwards}
+#op .bub{position:absolute;inset:0;border-radius:50%;opacity:0;scale:.55;animation:bubIn .5s cubic-bezier(.3,1.6,.5,1) .85s forwards,wob .5s ease-in-out 1.35s infinite alternate,pop .22s ease-in 2.05s forwards}
+#op .bub img{width:100%;height:100%;border-radius:50%;display:block}
+.sheen{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px #ffffffaa,inset -10px -14px 30px #a682da55,0 10px 30px #2b3c8c33;background:radial-gradient(circle at 30% 26%,#fff 0 6%,#fff0 13%),radial-gradient(circle at 72% 78%,#ffffff88 0 3%,#fff0 7%)}
+#op .drops i{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--aqua);opacity:0;animation:drop .6s ease-out 2.07s forwards}
+#op .fl i{position:absolute;bottom:-60px;width:var(--s);height:var(--s);left:var(--x);border-radius:50%;box-shadow:inset 0 0 0 2px #ffffffb0,inset -4px -5px 8px #ffffff40;background:radial-gradient(circle at 30% 28%,#fff 0 10%,#fff0 22%);opacity:0;animation:fin .5s ease 2.8s forwards,float var(--d) linear 2.8s infinite}
+@keyframes fin{to{opacity:.8}}@keyframes float{to{translate:var(--w) -115vh}}
+#op.end .fl i{animation:fin .3s forwards,float var(--d) linear infinite!important}
+#op .ch{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 10px #2b1f5a55)}
+#op .c1{left:10vw;right:0;margin:0 auto;top:max(9vh,44px);height:min(50vh,420px);max-width:96vw;object-fit:contain;-webkit-mask-image:linear-gradient(to right,#000 72%,#0000 98%);mask-image:linear-gradient(to right,#000 72%,#0000 98%);translate:-120vw 0;animation:inL .6s cubic-bezier(.2,.9,.3,1.12) 2.7s forwards,kick 1.4s ease-out 3.5s infinite}
+#op .inkfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#op .inkfx g{transform-box:fill-box;transform-origin:center;scale:0;animation:splat .7s cubic-bezier(.2,.8,.3,1) 2.1s forwards}
+#op .inkfx g+g{animation-delay:2.22s}
+#op .hint{position:absolute;right:14px;bottom:12px;font-size:13px;color:var(--sub);animation:fade .3s ease 2.4s forwards}
+#op .enter{white-space:nowrap;position:absolute;left:50%;top:auto;bottom:max(21vh,90px);translate:-50% -30%;opacity:0;pointer-events:none;display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 30px;border:none;border-radius:999px;background:#fffaf0;color:#1f2550;font:700 19px/1 "Zen Maru Gothic",sans-serif;box-shadow:0 6px 0 #6f4cb8,0 16px 30px #1f255044;cursor:pointer;animation:enterIn .5s cubic-bezier(.3,1.5,.5,1) 3.2s forwards,bob 1.6s ease-in-out 4s infinite alternate}
+#op .enter svg{width:18px;height:18px}
+#op.end *{animation-delay:0s!important;animation-duration:.01s!important}
+#op.end .enter{animation:enterIn .4s cubic-bezier(.3,1.5,.5,1) forwards,bob 1.6s ease-in-out .5s infinite alternate!important}
+#op.end .c1{animation:inL .01s forwards,kick 1.4s ease-out .3s infinite!important}
+#op.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes enterIn{to{opacity:1;translate:-50% -50%}}
+@keyframes bob{to{translate:-50% -56%}}
+@media (prefers-reduced-motion:reduce){#op .stage,#op .hint{display:none}#op .ch{translate:0 0}#op .inkfx g{scale:14}#op .enter{opacity:1;translate:-50% -50%;pointer-events:auto}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:0}}
+@keyframes bubIn{to{opacity:1;scale:1}}
+@keyframes wob{from{border-radius:50%;rotate:-2deg}to{border-radius:47% 53% 50% 50%/52% 48% 52% 48%;rotate:2deg}}
+@keyframes pop{to{scale:1.3;opacity:0}}
+@keyframes slide{to{translate:0 0}}
+@keyframes inL{to{translate:0 0}}@keyframes inR{to{translate:0 0}}@keyframes inU{to{translate:0 0}}
+@keyframes kick{0%,70%,100%{translate:0 0}80%{translate:-10px 5px}}@keyframes kick2{0%,70%,100%{translate:0 0}80%{translate:9px -3px}}@keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
+@keyframes drop{0%{opacity:1;transform:rotate(var(--a)) translateX(40px)}100%{opacity:0;transform:rotate(var(--a)) translateX(min(42vw,190px)) scale(.4)}}
+@keyframes splat{to{scale:14}}
+@keyframes opOut{to{opacity:0;visibility:hidden}}
+</style>
+<div id="op">
+  <div class="stage">
+    <svg class="pencil" viewBox="0 0 200 200"><filter id="rough"><feTurbulence baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+      <g filter="url(#rough)"><path pathLength="1" d="M100 12c50 0 88 36 88 86s-36 90-88 90S12 150 12 100 52 10 104 14"/><path pathLength="1" d="M96 16c52-2 86 38 86 84s-38 86-84 86S16 148 16 98 50 18 102 18"/></g></svg>
+    <div class="bub"><img src="assets/icon.webp" alt=""><span class="sheen"></span></div>
+    <div class="drops"><i style="--a:0deg"></i><i style="--a:45deg;background:var(--lilac)"></i><i style="--a:90deg"></i><i style="--a:135deg;background:var(--lilac)"></i><i style="--a:180deg"></i><i style="--a:225deg;background:var(--lilac)"></i><i style="--a:270deg"></i><i style="--a:315deg;background:var(--lilac)"></i></div>
+  </div>
+  <svg class="inkfx" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g><path fill="#7cc6f0" d="M50 32c6 0 7 4 11 5s8-2 9 3-4 6-3 10 6 6 2 9-8-1-11 2-1 8-7 8-5-6-9-7-9 3-11-2 4-6 3-10-6-7-2-10 8 0 11-3 1-5 7-5z"/></g>
+    <g><path fill="#a682da" d="M50 36c4 0 5 3 8 4s6-1 6 3-3 4-2 7 4 5 1 7-6-1-8 1-1 6-5 6-4-4-7-5-7 2-8-2 3-4 2-7-4-5-1-7 6 0 8-2 1-5 6-5z"/></g>
+  </svg>
+  <div class="fl" aria-hidden="true"><i style="--x:12%;--s:26px;--d:7s;--w:20px"></i><i style="--x:30%;--s:14px;--d:5.5s;--w:-14px"></i><i style="--x:48%;--s:34px;--d:8.5s;--w:16px"></i><i style="--x:63%;--s:18px;--d:6s;--w:-20px"></i><i style="--x:80%;--s:28px;--d:7.5s;--w:12px"></i><i style="--x:92%;--s:12px;--d:5s;--w:-10px"></i></div>
+  <img class="ch c1" src="assets/spray.webp" alt="">
+  <span class="hint hand">タップでスキップ</span>
+  <button class="enter" id="enter">自己紹介を見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<style>
+.snd{position:fixed;top:12px;right:12px;z-index:40;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.snd svg{width:22px;height:22px}
+.snd[aria-pressed=false] .on,.snd[aria-pressed=true] .off{display:none}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+.hero{display:grid;justify-items:center;text-align:center;padding:36px 0 6px}
+.ring{position:relative;width:clamp(150px,44vw,200px);aspect-ratio:1}
+.ring>svg.doodle{position:absolute;inset:-12%;width:124%;height:124%;overflow:visible;pointer-events:none}
+.ring>svg.doodle path{fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;opacity:.75}
+:root[data-theme=dark] .ring>svg.doodle path{stroke:var(--aqua)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ring>svg.doodle path{stroke:var(--aqua)}}
+.ava{width:100%;height:100%;border-radius:50%;position:relative;border:none;padding:0;background:none;cursor:pointer;animation:wob 3s ease-in-out infinite alternate}
+.ava img{width:100%;height:100%;border-radius:50%;display:block}
+.ava.boing{animation:boing .5s cubic-bezier(.3,1.7,.5,1)}
+.ava .st{position:absolute;width:18px;height:18px;opacity:0;pointer-events:none}
+.ava.boing .st{animation:twinkle .7s ease-out forwards}
+@keyframes boing{30%{scale:.88 1.1}60%{scale:1.08 .94}}
+@keyframes twinkle{0%{opacity:0;scale:.3}40%{opacity:1;scale:1.2}100%{opacity:0;scale:.6;translate:var(--dx) var(--dy)}}
+h1{margin:22px 0 0;font-size:clamp(36px,9vw,48px);line-height:1.05;font-weight:900;letter-spacing:.04em}
+.id{color:var(--sub);font-size:15px;margin:6px 0 0}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+</style>
+<button class="snd" id="snd" aria-pressed="true" aria-label="効果音のオン・オフ">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+<main>
+  <header class="hero">
+    <div class="ring">
+      <svg class="doodle" viewBox="0 0 200 200" aria-hidden="true"><filter id="rough2"><feTurbulence baseFrequency=".05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><g filter="url(#rough2)"><path d="M100 8c52 0 92 38 92 90s-38 94-92 94S8 152 8 100 52 6 106 10"/><path d="M96 13c54-2 90 40 90 88s-40 88-88 88S13 150 13 98 50 15 102 15" opacity=".5"/></g>
+        <path d="M178 26l2.4 7.6 7.6 2.4-7.6 2.4-2.4 7.6-2.4-7.6-7.6-2.4 7.6-2.4z" fill="#f0b434" stroke="none"/><path d="M16 166l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z" fill="#f0b434" stroke="none"/></svg>
+      <button class="ava" id="ava" aria-label="アイコン">
+        <img src="assets/icon.webp" alt="シャボン玉の中でウインクするくうのキャラ"><span class="sheen"></span>
+        <svg class="st" style="left:-6px;top:14px;--dx:-14px;--dy:-16px" viewBox="0 0 20 20"><path fill="#f0b434" d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z"/></svg>
+        <svg class="st" style="right:-4px;top:2px;--dx:14px;--dy:-18px" viewBox="0 0 20 20"><path fill="#f0b434" d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z"/></svg>
+        <svg class="st" style="right:-10px;bottom:26px;--dx:18px;--dy:6px" viewBox="0 0 20 20"><path fill="#f0b434" d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z"/></svg>
+      </button>
+    </div>
+    <h1>くう</h1><p class="id">@kmuus1127</p>
+    <div class="links"><a class="btn" href="https://x.com/kmuus1127">Xを見る</a></div>
+  </header>
+
+<style>
+.sec{margin-top:44px}
+.sec>h2{margin:0 10px 12px;font-size:26px;line-height:1.2;font-weight:400}
+.sw{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 2px 0 var(--line),0 12px 28px #2b3c8c1a;rotate:.5deg;position:relative}
+.sw::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;translate:-50% 0;rotate:-3deg;background:#a682da55;border-radius:3px}
+.swtop{display:flex;gap:14px;align-items:center}
+.swtop img{width:64px;height:64px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--line)}
+.swname{font-weight:700;font-size:19px;line-height:1.3}
+.fc{margin-top:16px;padding:14px 16px;border-radius:16px;background:light-dark(#f4ecdc,#191d33);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.fc small{display:block;color:var(--sub);font-size:13px}
+.fc b{font-size:clamp(19px,5.4vw,24px);letter-spacing:.06em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.copied{font-size:13px;color:var(--navy);min-height:1.2em}
+:root[data-theme=dark] .copied{color:var(--aqua)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .copied{color:var(--aqua)}}
+.note{font-size:13px;color:var(--sub);margin:10px 4px 0}
+.chara{position:relative;background:var(--card);border-radius:22px;padding:18px 14px 10px;box-shadow:0 2px 0 var(--line),0 12px 28px #2b3c8c1a;rotate:-.4deg}
+.chara img{display:block;width:auto;height:clamp(300px,80vw,420px);margin:0 auto}
+</style>
+  <section class="sec">
+    <h2 class="hand">Switch</h2>
+    <div class="sw">
+      <div class="swtop"><img src="assets/switch-icon.webp" alt="Switchのユーザーアイコン"><div class="swname">T.M.くう</div></div>
+      <div class="fc">
+        <div><small>フレンドコード</small><b id="fcv">SW-7183-2171-2929</b></div>
+        <div><button class="btn" id="copy">コピー</button><div class="copied" id="copied" aria-live="polite"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="hand">キャラ</h2>
+    <div class="chara"><img src="assets/front.webp" alt="くうのキャラの正面の立ち絵。水色のニット帽にピンクのゴーグル、紫のジャケット"></div>
+  </section>
+
+<style>
+.soon{margin:44px 10px 0;padding:18px;border:2px dashed var(--line);border-radius:18px;color:var(--sub);font-size:15px;text-align:center}
+.author{display:flex;align-items:center;gap:14px;margin:0 10px 14px;flex-wrap:wrap}
+.author img{width:56px;height:56px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--line)}
+.author .nm{font-weight:700;font-size:19px;line-height:1.2}
+.author .nm small{display:block;font-weight:500;font-size:13px;color:var(--sub)}
+.author .btn{margin-left:auto}
+.shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 10px 18px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.shelf a{flex:none;width:clamp(124px,34vw,150px);scroll-snap-align:start;color:inherit;text-decoration:none}
+.shelf a:nth-child(odd) .cv{rotate:-1.2deg}.shelf a:nth-child(even) .cv{rotate:1deg}
+.cv{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:var(--line);box-shadow:0 2px 0 var(--line),0 10px 20px #2b3c8c26;transition:translate .2s}
+.shelf a:hover .cv,.shelf a:focus-visible .cv{translate:0 -4px}
+.shelf b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px;font-size:14px;line-height:1.4;font-weight:700}
+.nav{display:flex;justify-content:flex-end;gap:8px;margin:0 10px}
+.nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
+.nav svg{width:18px;height:18px}
+</style>
+<style>
+.main4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;padding:0 4px}
+.g{margin:0}
+.g img{display:block;width:100%;aspect-ratio:1;border-radius:14px;box-shadow:0 2px 0 var(--line),0 10px 22px #2b3c8c22}
+.main4 .g:nth-child(odd) img{rotate:-.8deg}.main4 .g:nth-child(even) img{rotate:.8deg}
+.g figcaption{margin-top:8px;font-weight:700;font-size:15px;line-height:1.35}
+.g figcaption small{display:block;font-weight:500;font-size:13px;color:var(--sub)}
+.env{display:block;position:relative;width:min(100%,330px);aspect-ratio:1.55;margin:84px auto 0;border:none;padding:0;background:none;cursor:pointer;perspective:700px}
+.env .back,.env .front,.env .flap{position:absolute;inset:0;border-radius:10px}
+.env .back{background:#efe1c4;box-shadow:0 2px 0 var(--line),0 14px 28px #2b3c8c2a}
+.env .letter{position:absolute;left:8%;right:8%;top:10%;height:78%;background:#fffdf7;border-radius:6px;box-shadow:0 2px 6px #0002;display:grid;place-items:center;color:#1f2550;font-size:18px;opacity:0;transition:translate .45s cubic-bezier(.3,1.4,.5,1) .25s,opacity .2s .2s}
+.env .front{background:linear-gradient(160deg,#fbf3e2,#f4e4c4);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%)}
+.env .flap{background:#f6e8cc;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:rotate .4s ease,opacity .25s ease .4s;z-index:2;filter:drop-shadow(0 2px 1px #0001)}
+.env .seal{position:absolute;left:50%;top:54%;width:52px;height:52px;translate:-50% -50%;border-radius:50%;background:var(--lilac);box-shadow:inset 0 -3px 0 #0002,0 2px 4px #0003;display:grid;place-items:center;z-index:3;transition:opacity .2s}
+.env .seal svg{width:28px;height:22px}
+.env .lbl{position:absolute;left:0;right:0;bottom:12%;text-align:center;z-index:1;color:#1f2550;font-size:20px;line-height:1.2}
+.env .letter b{font:400 clamp(44px,13vw,58px)/1 'Mochiy Pop One','Zen Maru Gothic',sans-serif;color:#7a52c7;letter-spacing:.02em;text-shadow:3px 3px 0 #7cc6f055}
+.env .letter b small{font-size:.45em;margin-left:4px;color:#1f2550}
+.env.open .flap{rotate:x 180deg;z-index:0;opacity:0}
+.env.open .seal{opacity:0}
+.env.open .letter{translate:0 -40%;opacity:1}
+.shelf2{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s ease}
+.shelf2.open{grid-template-rows:1fr}
+.shelf2>div{overflow:hidden}
+.case{margin:22px 0 0;padding:16px 0 10px;border-radius:18px;background:light-dark(#e7d2ad,#2a2f4d);box-shadow:inset 0 0 0 6px light-dark(#d6bb8c,#363c62)}
+.srow{overflow:hidden;padding:10px 0 0}
+.srow+.srow{margin-top:6px}
+.track{display:flex;gap:12px;width:max-content;padding:0 12px;animation:slide var(--d) linear infinite}
+.srow.rev .track{animation-direction:reverse}
+.srow:hover .track,.srow.hold .track{animation-play-state:paused}
+@keyframes slide{to{translate:-50% 0}}
+.board{height:12px;margin:0 6px;border-radius:3px;background:linear-gradient(#b98b56,#8e6338);box-shadow:0 4px 6px #0003}
+.tile{flex:none;width:84px;height:84px;padding:0;border:none;border-radius:10px;background:none;cursor:pointer;box-shadow:0 6px 10px #0003;translate:0 0;transition:translate .2s}
+.tile:hover,.tile:focus-visible{translate:0 -5px}
+.tile img{display:block;width:100%;height:100%;border-radius:10px}
+.tile.txt{background:#fffaf0;color:#1f2550;display:grid;place-items:center;padding:8px;font-size:12px;line-height:1.3;text-align:center;font-family:Yomogi,"Zen Maru Gothic",sans-serif;box-shadow:0 6px 10px #0003,inset 0 0 0 2px #e3d2b2}
+.now{min-height:1.6em;margin:12px 14px 0;font-size:15px;font-weight:700;text-align:center}
+.close2{display:flex;justify-content:center;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.srow{overflow-x:auto}.track{width:auto}.track [aria-hidden=true]{display:none}}
+</style>
+  <section class="sec" id="games">
+    <h2 class="hand">ゲーム</h2>
+    <div class="main4">
+      <figure class="g"><img src="assets/games/splat3.webp" alt=""><figcaption>スプラトゥーン3<small>2000時間以上</small></figcaption></figure>
+      <figure class="g"><img src="assets/games/pokopoke.webp" alt=""><figcaption>ぽこ あ ポケモン<small>100時間以上</small></figcaption></figure>
+      <figure class="g"><img src="assets/games/mecchakame.webp" alt=""><figcaption>めっちゃカメレオン</figcaption></figure>
+      <figure class="g"><img src="assets/games/amongus.webp" alt=""><figcaption>Among Us</figcaption></figure>
+    </div>
+    <button class="env" id="env" aria-expanded="false" aria-controls="shelf2">
+      <span class="back"></span><span class="letter" id="letter"></span><span class="front"></span><span class="flap"></span>
+      <span class="seal" aria-hidden="true"><svg viewBox="0 0 11 8" fill="#fff" shape-rendering="crispEdges"><path d="M2 0h1v1H2zM8 0h1v1H8zM3 1h5v1H3zM2 2h7v1H2zM1 3h2v1H1zM4 3h3v1H4zM8 3h2v1H8zM0 4h11v1H0zM0 5h1v1H0zM2 5h7v1H2zM10 5h1v1h-1zM0 6h1v1H0zM2 6h1v1H2zM8 6h1v1H8zM10 6h1v1h-1zM3 7h2v1H3zM6 7h2v1H6z"/></svg></span>
+      <span class="lbl hand" id="envlbl">他のゲームも見る</span>
+    </button>
+    <div class="shelf2" id="shelf2"><div>
+      <div class="case" id="case"></div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="close2"><button class="btn ghost" id="close2">本棚をしまう</button></div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="memo">
+    <h2 class="hand">Topic</h2>
+    <div class="memo">
+      <a class="thumb" href="https://www.youtube.com/watch?v=fbUCL9SyjKc&amp;t=18295s"><img src="assets/topic-saku.webp" alt="笹木咲さんのクマフェス配信のサムネイル" width="800" height="450"></a>
+      <p>にじさんじの笹木咲さんの配信で、サーモンランにマッチングしました。</p>
+      <small>2023年2月19日のクマフェス配信。5:04:55ごろから</small>
+      <a class="btn" href="https://www.youtube.com/watch?v=fbUCL9SyjKc&amp;t=18295s">その場面を見る（YouTube）</a>
+    </div>
+  </section>
+
+  <section class="sec" id="manga">
+    <h2 class="hand">マンガ</h2>
+    <div class="author">
+      <img src="assets/masao.webp" alt="作者まさおのアイコン">
+      <div class="nm">まさお<small>MOOTOONに投稿しています</small></div>
+      <a class="btn" href="https://official.mootoon.ai/authors/masao_studio">作者ページへ</a>
+    </div>
+    <div class="shelf" id="shelf" tabindex="0" aria-label="作品一覧（横にスクロール）"></div>
+    <div class="nav"><button id="prev" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nextb" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </section>
+
+<style>
+.gal{columns:2;column-gap:12px;padding:0 4px}
+.gal button{display:block;width:100%;margin:0 0 12px;padding:0;border:none;background:none;cursor:zoom-in;break-inside:avoid}
+.gal img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 0 var(--line),0 10px 22px #2b3c8c22}
+.gal button:nth-child(odd) img{rotate:-.8deg}.gal button:nth-child(even) img{rotate:.7deg}
+.lb{position:fixed;inset:0;z-index:45;background:#10132acc;display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb.open{display:grid}
+.lb img{max-width:100%;max-height:86vh;border-radius:14px;box-shadow:0 20px 50px #0008}
+.lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:none;background:#fffaf0;color:#1f2550;font-size:22px;cursor:pointer}
+.listen{margin:0 10px 14px;min-height:52px;padding:0 24px;font-size:16px}
+.listen[aria-expanded=true]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.listen[aria-expanded=true] svg{display:none}
+.mv[hidden]{display:none}
+.mv{animation:rise .35s ease-out;position:relative;border-radius:18px;overflow:hidden;background:#0b1630;box-shadow:0 2px 0 var(--line),0 14px 30px #2b3c8c33}
+.mv video{display:block;width:100%;aspect-ratio:16/9;background:#0b1630}
+.bye{margin-top:56px;display:grid;justify-items:center;gap:4px;text-align:center}
+.bye img{width:clamp(130px,36vw,190px);height:auto;animation:hop 1.2s ease-in-out infinite alternate}
+.bye p{margin:0;font-size:22px}
+@keyframes hop{to{translate:0 -6px}}
+@keyframes rise{from{opacity:0;translate:0 10px}}
+.memo{background:var(--card);border-radius:22px;padding:18px 18px 20px;box-shadow:0 2px 0 var(--line),0 12px 28px #2b3c8c1a;rotate:-.4deg}
+.memo .thumb{display:block;margin:0 0 14px}
+.memo .thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;box-shadow:0 2px 0 var(--line)}
+.memo p{margin:0 0 4px;font-size:16px}
+.memo small{display:block;color:var(--sub);font-size:13px;margin-bottom:14px}
+</style>
+  <section class="sec" id="illust">
+    <h2 class="hand">イラスト</h2>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <section class="sec" id="song">
+    <h2 class="hand">歌</h2>
+    <button class="btn listen" id="listen" aria-controls="mv" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>歌をきいてみる</button>
+    <div class="mv" id="mv" hidden><video id="vid" src="assets/song.mp4" poster="assets/song-poster.jpg" controls playsinline preload="none"></video></div>
+  </section>
+
+  <div class="bye"><img src="assets/run.webp" alt=""><p class="hand">よろしくね</p></div>
+</main>
+<audio id="bgm" src="assets/bgm.mp3" loop preload="none"></audio>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="イラストを拡大"><img id="lbimg" alt=""><button id="lbx" aria-label="閉じる">×</button></div>
+
+<script>
+{
+const op=document.getElementById('op'), snd=document.getElementById('snd');
+let soundOn=true, ctx=null;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+if(store.get('kuu-sound')==='off'){soundOn=false;snd.setAttribute('aria-pressed','false')}
+function ac(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ctx=new C()}catch(e){return null}}if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}
+function tone(f1,f2,dur,type,vol,at){if(!soundOn)return;const c=ac();if(!c)return;const t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02)}
+const pop=()=>tone(380,1300,.12,'sine',.12);
+const blip=()=>{tone(880,990,.08,'triangle',.07);tone(1320,1480,.1,'triangle',.06,.07)};
+const sparkle=()=>{[1568,2093,2637].forEach((f,i)=>tone(f,f*1.01,.14,'sine',.04,i*.06))};
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const close=()=>{if(op.isConnected)op.remove()};
+document.getElementById('enter').addEventListener('click',e=>{e.stopPropagation();pop();op.classList.add('done');setTimeout(close,600)});
+{
+  op.addEventListener('click',()=>{if(op.classList.contains('end'))return;op.classList.add('end')});
+  op.addEventListener('animationend',e=>{if(e.animationName==='enterIn')e.target.style.pointerEvents='auto'});
+}
+
+const bgm=document.getElementById('bgm');let songOn=false,fadeT=null;
+const bgmPlay=()=>{if(!soundOn||songOn||document.hidden)return;if(!bgm.paused)return;bgm.volume=0;bgm.play().then(()=>{clearInterval(fadeT);fadeT=setInterval(()=>{bgm.volume=Math.min(.15,bgm.volume+.01);if(bgm.volume>=.15)clearInterval(fadeT)},100)}).catch(()=>{})};
+const bgmStop=()=>{clearInterval(fadeT);bgm.pause()};
+const unlockEv=['click','touchend','keydown'];
+const firstTouch=()=>{if(!soundOn){unlockEv.forEach(e=>document.removeEventListener(e,firstTouch,true));return}
+  if(!bgm.paused||songOn)return;bgm.volume=0;bgm.play().then(()=>{unlockEv.forEach(e=>document.removeEventListener(e,firstTouch,true));clearInterval(fadeT);fadeT=setInterval(()=>{bgm.volume=Math.min(.15,bgm.volume+.01);if(bgm.volume>=.15)clearInterval(fadeT)},100)}).catch(()=>{})};
+unlockEv.forEach(e=>document.addEventListener(e,firstTouch,true));
+document.addEventListener('visibilitychange',()=>{document.hidden?bgmStop():bgmPlay()});
+snd.addEventListener('click',()=>{soundOn=!soundOn;snd.setAttribute('aria-pressed',String(soundOn));store.set('kuu-sound',soundOn?'on':'off');if(soundOn){blip();bgmPlay()}else bgmStop()});
+
+const ava=document.getElementById('ava');
+ava.addEventListener('click',()=>{ava.classList.remove('boing');void ava.offsetWidth;ava.classList.add('boing');pop();setTimeout(sparkle,120)});
+
+const copied=document.getElementById('copied'), code=document.getElementById('fcv').textContent;
+document.getElementById('copy').addEventListener('click',async()=>{
+  let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(e){}
+  if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById('fcv'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  copied.textContent=ok?'コピーしました':'選択しました。長押しでコピーできます';blip();
+  setTimeout(()=>copied.textContent='',2400);
+});
+const works=[['shimekiri','締め切り前夜は5分だけ','https://official.mootoon.ai/episodes/01a20d65-3462-720d-9f89-cf506edcf906'],['niji','虹の野原で、きみを待つ','https://official.mootoon.ai/episodes/01a20d63-42bd-75ed-b1e7-d3729781dc2b'],['dainoichiji','大の一字','https://official.mootoon.ai/episodes/01a20d62-2ddc-73d1-9642-df1697e6ec5e'],['kawara','河原の拳','https://official.mootoon.ai/episodes/01a20d60-e879-72d7-84cd-d780440a25d6'],['yamaaruki','やまあるき','https://official.mootoon.ai/episodes/01a1f8cd-4f6c-7024-801c-48f1e9be5bff'],['kouya','荒野の手合わせ','https://official.mootoon.ai/episodes/01a1f24f-c74e-73a7-b92d-d4ad37be6b75'],['bestadvice','BEST ADVICE I EVER GOT','https://official.mootoon.ai/episodes/01a1c858-7305-7146-bd68-e654e54a2be6'],['hajimari','ここは はじまりの むらです','https://official.mootoon.ai/episodes/01a1c856-8fd8-72da-896e-75a2eeb223aa'],['kesanaide','けさないで','https://official.mootoon.ai/episodes/01a1c855-3f35-73c0-9b0b-bb6bbcbac330'],['jusandanme','十三段目','https://official.mootoon.ai/episodes/01a1c852-60a4-71b3-b5f4-0906e8affe9a'],['obaachan','おばあちゃんのスマホ','https://official.mootoon.ai/episodes/01a17817-77ec-76f8-bb01-541554a703ef'],['goh','疾風拳のゴウ','https://official.mootoon.ai/episodes/01a161da-4f81-7625-8207-440652ec2fe3'],['onigawara','風紀委員・鬼瓦さんは見逃さない','https://official.mootoon.ai/episodes/01a161d7-ea71-75d1-949f-687b17621fc8'],['tananoura','棚の裏','https://official.mootoon.ai/episodes/01a161d4-0aa9-70c9-b78d-f4d605c14285'],['takkyu','卓球部、声だけは全国レベル','https://official.mootoon.ai/episodes/01a161d1-6a69-7690-a47e-b7ce5b7c4423'],['yurujisui','ゆる自炊はじめました','https://official.mootoon.ai/episodes/01a15d59-394c-766b-b8df-6e999ddb2d88'],['omochi','おもちのベッド','https://official.mootoon.ai/episodes/01a15d57-85c7-7727-9477-85fd28dd3bbe'],['tsuki','月のかけら','https://official.mootoon.ai/episodes/01a15d55-7b90-7512-a794-aaccffe3d5dc'],['harapeko','はらぺこ鬼と三つめのおにぎり','https://official.mootoon.ai/episodes/01a15d53-9ab4-71ac-ba0b-ed483980a2aa'],['kyounosora','今日の空、何点？','https://official.mootoon.ai/episodes/01a156b0-b734-778f-b1e6-d8cb540bd1b4']];
+const shelf=document.getElementById('shelf'), url='https://official.mootoon.ai/authors/masao_studio';
+shelf.innerHTML=works.map(([id,t,u])=>`<a href="${u||url}"><img class="cv" src="assets/manga/${id}.webp" alt="" loading="lazy" width="300" height="400"><b>${t}</b></a>`).join('');
+const step=()=>shelf.firstElementChild?shelf.firstElementChild.getBoundingClientRect().width+14:150;
+document.getElementById('prev').addEventListener('click',()=>{shelf.scrollBy({left:-step()*2,behavior:'smooth'});tone(660,620,.06,'triangle',.05)});
+document.getElementById('nextb').addEventListener('click',()=>{shelf.scrollBy({left:step()*2,behavior:'smooth'});tone(660,720,.06,'triangle',.05)});
+shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();shelf.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();shelf.scrollBy({left:-step(),behavior:'smooth'})}});
+const ill=['i1','i2','i3','i4','i5'];
+const gal=document.getElementById('gal'), lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
+gal.innerHTML=ill.map((id,i)=>`<button data-src="assets/illust/${id}.webp" aria-label="イラスト${i+1}を拡大"><img src="assets/illust/${id}.webp" alt="" loading="lazy"></button>`).join('');
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lbimg.src=b.dataset.src;lb.classList.add('open');pop();document.getElementById('lbx').focus()});
+const closeLb=()=>{lb.classList.remove('open');tone(700,500,.07,'triangle',.05)};
+lb.addEventListener('click',closeLb);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+const listen=document.getElementById('listen'), mv=document.getElementById('mv'), vid=document.getElementById('vid');
+vid.addEventListener('play',()=>{songOn=true;bgmStop()});
+['pause','ended'].forEach(ev=>vid.addEventListener(ev,()=>{songOn=false;bgmPlay()}));
+listen.addEventListener('click',()=>{const open=mv.hidden;mv.hidden=!open;listen.setAttribute('aria-expanded',String(open));
+  if(open){pop();vid.play().catch(()=>{});listen.lastChild.textContent='とじる'}else{vid.pause();listen.lastChild.textContent='歌をきいてみる'}});
+const G=[['raiders','スプラトゥーン レイダース'],['mariomaker2','スーパーマリオメーカー2'],['pikmin4','ピクミン4'],['dqm3','ドラゴンクエストモンスターズ3'],['sumikkopark','すみっコぐらし すみっコパークへようこそ'],['famicomwc','ファミコン世界大会'],['apex','Apex Legends'],['leafgreen','ポケットモンスター リーフグリーン'],['torneko','トルネコの大冒険'],['dq7r','ドラゴンクエストVII Reimagined'],['atsumori','あつまれ どうぶつの森'],['airrider','カービィのエアライダー'],['inazuma','イナズマイレブン 英雄たちのヴィクトリーロード'],['suika-planet','スイカゲーム ぷらねっと'],['dq12','ドラゴンクエストI&II'],['chigauhoshi','違う星のぼくら'],['galaxy2','スーパーマリオギャラクシー2'],['mkworld','マリオカート ワールド'],['suika','スイカゲーム'],['mario3dcol','スーパーマリオ 3Dコレクション'],['asobi51','世界のアソビ大全51'],['mhrise','モンスターハンターライズ'],['momotetsu','桃太郎電鉄'],['splat2','スプラトゥーン2'],['mhxx','モンスターハンターダブルクロス'],['hff','Human Fall Flat'],['fortnite','フォートナイト'],['yomawari','夜廻と深夜廻'],['3dworld','スーパーマリオ 3Dワールド + フューリーワールド'],['gourmetfes','カービィのグルメフェス'],['chigaufuyu','違う冬のぼくら'],['wonder','スーパーマリオブラザーズ ワンダー'],['mpss','マリオパーティ スーパースターズ'],['fallguys','Fall Guys'],['overcooked2','Overcooked! 2'],['corpse','コープスパーティー Blood Covered'],['doraemon','ドラえもんのどら焼き屋さん物語'],['sumikkotown','すみっコぐらし あつまれ!すみっコタウン'],['supermarioparty','スーパー マリオパーティ'],['puyotetris','ぷよぷよテトリスS'],['fzero99','F-ZERO 99'],['tetris99','テトリス99'],['smash','大乱闘スマッシュブラザーズ SPECIAL'],['dq11s','ドラゴンクエストXI S'],['supermomotetsu','スーパー桃太郎電鉄'],['mario35','スーパーマリオブラザーズ35'],['obakeidoro','オバケイドロ!'],['sword','ポケットモンスター ソード'],['shiningpearl','ポケットモンスター シャイニングパール'],['luigi3','ルイージマンション3'],['sumikkomovie','映画すみっコぐらし ゲームであそぼう!絵本の世界'],['tennisace','マリオテニス エース'],['xenoverse2','ドラゴンボール ゼノバース2'],['kinopio','進め!キノピオ隊長'],['sumikkoschool','すみっコぐらし 学校生活はじめるんです'],['newmariou','New スーパーマリオブラザーズ U デラックス'],['letsgo','ポケットモンスター Let\'s Go! ピカチュウ'],['odyssey','スーパーマリオ オデッセイ']];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tileHtml=([id,t],dup)=>`<button class="tile${id?'':' txt'}" data-t="${esc(t)}"${dup?' aria-hidden="true" tabindex="-1"':''} aria-label="${esc(t)}">${id?`<img src="assets/games/${id}.webp" alt="" loading="lazy">`:esc(t)}</button>`;
+const rows=[[],[],[]];G.forEach((g,i)=>rows[i%3].push(g));
+document.getElementById('case').innerHTML=rows.map((r,i)=>`<div class="srow${i===1?' rev':''}" style="--d:${[70,84,64][i]}s"><div class="track">${r.map(g=>tileHtml(g,false)).join('')}${r.map(g=>tileHtml(g,true)).join('')}</div></div><div class="board"></div>`).join('');
+document.getElementById('letter').innerHTML=`<b>${G.length}<small>本</small></b>`;
+const env=document.getElementById('env'), sh=document.getElementById('shelf2'), now=document.getElementById('now');
+const setShelf=open=>{env.classList.toggle('open',open);env.setAttribute('aria-expanded',String(open));
+  if(open){pop();setTimeout(()=>{sh.classList.add('open');setTimeout(()=>sh.scrollIntoView({behavior:'smooth',block:'nearest'}),350)},550)}
+  else{sh.classList.remove('open');now.textContent='';tone(700,500,.07,'triangle',.05)}};
+env.addEventListener('click',()=>setShelf(!env.classList.contains('open')));
+document.getElementById('close2').addEventListener('click',()=>{setShelf(false);env.scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('case').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;now.textContent=b.dataset.t;tone(1046,1100,.08,'sine',.05);
+  const r=b.closest('.srow');r.classList.add('hold');clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove('hold'),2500)});
+}
+</script>
+</body>
+</html>
