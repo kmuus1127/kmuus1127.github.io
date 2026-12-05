@@ -292,7 +292,7 @@ h1{margin:22px 0 0;font-size:clamp(36px,9vw,48px);line-height:1.05;font-weight:9
   <section class="sec" id="song">
     <h2 class="hand">歌</h2>
     <button class="btn listen" id="listen" aria-controls="mv" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>歌をきいてみる</button>
-    <div class="mv" id="mv" hidden><video id="vid" src="assets/song.mp4" poster="assets/song-poster.jpg" controls playsinline preload="none"></video></div>
+    <div class="mv" id="mv" hidden><video id="vid" src="assets/song.mp4" poster="assets/song-poster.jpg" controls playsinline preload="metadata"></video></div>
   </section>
 
   <div class="bye"><img src="assets/run.webp" alt=""><p class="hand">よろしくね</p></div>
@@ -358,7 +358,7 @@ const listen=document.getElementById('listen'), mv=document.getElementById('mv')
 vid.addEventListener('play',()=>{songOn=true;bgmStop()});
 ['pause','ended'].forEach(ev=>vid.addEventListener(ev,()=>{songOn=false;bgmPlay()}));
 listen.addEventListener('click',()=>{const open=mv.hidden;mv.hidden=!open;listen.setAttribute('aria-expanded',String(open));
-  if(open){pop();vid.play().catch(()=>{});listen.lastChild.textContent='とじる'}else{vid.pause();listen.lastChild.textContent='歌をきいてみる'}});
+  if(open){pop();listen.lastChild.textContent='とじる'}else{vid.pause();listen.lastChild.textContent='歌をきいてみる'}});
 const G=[['raiders','スプラトゥーン レイダース'],['mariomaker2','スーパーマリオメーカー2'],['pikmin4','ピクミン4'],['dqm3','ドラゴンクエストモンスターズ3'],['sumikkopark','すみっコぐらし すみっコパークへようこそ'],['famicomwc','ファミコン世界大会'],['apex','Apex Legends'],['leafgreen','ポケットモンスター リーフグリーン'],['torneko','トルネコの大冒険'],['dq7r','ドラゴンクエストVII Reimagined'],['atsumori','あつまれ どうぶつの森'],['airrider','カービィのエアライダー'],['inazuma','イナズマイレブン 英雄たちのヴィクトリーロード'],['suika-planet','スイカゲーム ぷらねっと'],['dq12','ドラゴンクエストI&II'],['chigauhoshi','違う星のぼくら'],['galaxy2','スーパーマリオギャラクシー2'],['mkworld','マリオカート ワールド'],['suika','スイカゲーム'],['mario3dcol','スーパーマリオ 3Dコレクション'],['asobi51','世界のアソビ大全51'],['mhrise','モンスターハンターライズ'],['momotetsu','桃太郎電鉄'],['splat2','スプラトゥーン2'],['mhxx','モンスターハンターダブルクロス'],['hff','Human Fall Flat'],['fortnite','フォートナイト'],['yomawari','夜廻と深夜廻'],['3dworld','スーパーマリオ 3Dワールド + フューリーワールド'],['gourmetfes','カービィのグルメフェス'],['chigaufuyu','違う冬のぼくら'],['wonder','スーパーマリオブラザーズ ワンダー'],['mpss','マリオパーティ スーパースターズ'],['fallguys','Fall Guys'],['overcooked2','Overcooked! 2'],['corpse','コープスパーティー Blood Covered'],['doraemon','ドラえもんのどら焼き屋さん物語'],['sumikkotown','すみっコぐらし あつまれ!すみっコタウン'],['supermarioparty','スーパー マリオパーティ'],['puyotetris','ぷよぷよテトリスS'],['fzero99','F-ZERO 99'],['tetris99','テトリス99'],['smash','大乱闘スマッシュブラザーズ SPECIAL'],['dq11s','ドラゴンクエストXI S'],['supermomotetsu','スーパー桃太郎電鉄'],['mario35','スーパーマリオブラザーズ35'],['obakeidoro','オバケイドロ!'],['sword','ポケットモンスター ソード'],['shiningpearl','ポケットモンスター シャイニングパール'],['luigi3','ルイージマンション3'],['sumikkomovie','映画すみっコぐらし ゲームであそぼう!絵本の世界'],['tennisace','マリオテニス エース'],['xenoverse2','ドラゴンボール ゼノバース2'],['kinopio','進め!キノピオ隊長'],['sumikkoschool','すみっコぐらし 学校生活はじめるんです'],['newmariou','New スーパーマリオブラザーズ U デラックス'],['letsgo','ポケットモンスター Let\'s Go! ピカチュウ'],['odyssey','スーパーマリオ オデッセイ']];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tileHtml=([id,t],dup)=>`<button class="tile${id?'':' txt'}" data-t="${esc(t)}"${dup?' aria-hidden="true" tabindex="-1"':''} aria-label="${esc(t)}">${id?`<img src="assets/games/${id}.webp" alt="" loading="lazy">`:esc(t)}</button>`;
