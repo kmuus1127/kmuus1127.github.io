@@ -169,8 +169,9 @@ h1{margin:22px 0 0;font-size:clamp(36px,9vw,48px);line-height:1.05;font-weight:9
 .author .nm small{display:block;font-weight:500;font-size:13px;color:var(--sub)}
 .author .btn{margin-left:auto}
 .shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 10px 18px;scrollbar-width:thin;overscroll-behavior-x:contain}
-.shelf a{flex:none;width:clamp(124px,34vw,150px);scroll-snap-align:start;color:inherit;text-decoration:none}
+.shelf a{position:relative;flex:none;width:clamp(124px,34vw,150px);scroll-snap-align:start;color:inherit;text-decoration:none}
 .shelf a:nth-child(odd) .cv{rotate:-1.2deg}.shelf a:nth-child(even) .cv{rotate:1deg}
+.nw{position:absolute;z-index:1;top:-6px;left:4px;padding:4px 9px;border-radius:999px;background:#ff5d8f;color:#fff;font:400 13px/1 'Mochiy Pop One','Zen Maru Gothic',sans-serif;rotate:-8deg;box-shadow:0 3px 0 #c23b67,0 6px 10px #0003}
 .cv{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:var(--line);box-shadow:0 2px 0 var(--line),0 10px 20px #2b3c8c26;transition:translate .2s}
 .shelf a:hover .cv,.shelf a:focus-visible .cv{translate:0 -4px}
 .shelf b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px;font-size:14px;line-height:1.4;font-weight:700}
@@ -289,11 +290,6 @@ h1{margin:22px 0 0;font-size:clamp(36px,9vw,48px);line-height:1.05;font-weight:9
     <div class="gal" id="gal"></div>
   </section>
 
-  <section class="sec" id="song">
-    <h2 class="hand">歌</h2>
-    <button class="btn listen" id="listen" aria-controls="mv" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>歌をきいてみる</button>
-    <div class="mv" id="mv" hidden><video id="vid" src="assets/song.mp4" poster="assets/song-poster.jpg" controls playsinline preload="metadata"></video></div>
-  </section>
 
   <div class="bye"><img src="assets/run.webp" alt=""><p class="hand">よろしくね</p></div>
 </main>
@@ -340,9 +336,9 @@ document.getElementById('copy').addEventListener('click',async()=>{
   copied.textContent=ok?'コピーしました':'選択しました。長押しでコピーできます';blip();
   setTimeout(()=>copied.textContent='',2400);
 });
-const works=[['shimekiri','締め切り前夜は5分だけ','https://official.mootoon.ai/episodes/01a20d65-3462-720d-9f89-cf506edcf906'],['niji','虹の野原で、きみを待つ','https://official.mootoon.ai/episodes/01a20d63-42bd-75ed-b1e7-d3729781dc2b'],['dainoichiji','大の一字','https://official.mootoon.ai/episodes/01a20d62-2ddc-73d1-9642-df1697e6ec5e'],['kawara','河原の拳','https://official.mootoon.ai/episodes/01a20d60-e879-72d7-84cd-d780440a25d6'],['yamaaruki','やまあるき','https://official.mootoon.ai/episodes/01a1f8cd-4f6c-7024-801c-48f1e9be5bff'],['kouya','荒野の手合わせ','https://official.mootoon.ai/episodes/01a1f24f-c74e-73a7-b92d-d4ad37be6b75'],['bestadvice','BEST ADVICE I EVER GOT','https://official.mootoon.ai/episodes/01a1c858-7305-7146-bd68-e654e54a2be6'],['hajimari','ここは はじまりの むらです','https://official.mootoon.ai/episodes/01a1c856-8fd8-72da-896e-75a2eeb223aa'],['kesanaide','けさないで','https://official.mootoon.ai/episodes/01a1c855-3f35-73c0-9b0b-bb6bbcbac330'],['jusandanme','十三段目','https://official.mootoon.ai/episodes/01a1c852-60a4-71b3-b5f4-0906e8affe9a'],['obaachan','おばあちゃんのスマホ','https://official.mootoon.ai/episodes/01a17817-77ec-76f8-bb01-541554a703ef'],['goh','疾風拳のゴウ','https://official.mootoon.ai/episodes/01a161da-4f81-7625-8207-440652ec2fe3'],['onigawara','風紀委員・鬼瓦さんは見逃さない','https://official.mootoon.ai/episodes/01a161d7-ea71-75d1-949f-687b17621fc8'],['tananoura','棚の裏','https://official.mootoon.ai/episodes/01a161d4-0aa9-70c9-b78d-f4d605c14285'],['takkyu','卓球部、声だけは全国レベル','https://official.mootoon.ai/episodes/01a161d1-6a69-7690-a47e-b7ce5b7c4423'],['yurujisui','ゆる自炊はじめました','https://official.mootoon.ai/episodes/01a15d59-394c-766b-b8df-6e999ddb2d88'],['omochi','おもちのベッド','https://official.mootoon.ai/episodes/01a15d57-85c7-7727-9477-85fd28dd3bbe'],['tsuki','月のかけら','https://official.mootoon.ai/episodes/01a15d55-7b90-7512-a794-aaccffe3d5dc'],['harapeko','はらぺこ鬼と三つめのおにぎり','https://official.mootoon.ai/episodes/01a15d53-9ab4-71ac-ba0b-ed483980a2aa'],['kyounosora','今日の空、何点？','https://official.mootoon.ai/episodes/01a156b0-b734-778f-b1e6-d8cb540bd1b4']];
+const works=[['tegami','これ、きみの てがみかい？','https://official.mootoon.ai/episodes/01a259d1-3b91-75c7-ba3d-6b8d2fc604b9',1],['touge','峠の灯','https://official.mootoon.ai/episodes/01a259a7-8052-73f6-beba-1b8ef1aebb03',1],['hitokake','ひとかけ','https://official.mootoon.ai/episodes/01a259a2-78cf-7708-b1ec-20fc7eb8424e',1],['uekara','うえから見れば','https://official.mootoon.ai/episodes/01a2599f-ee1b-731f-8a00-c87056aff16c',1],['minato','港の色','https://official.mootoon.ai/episodes/01a25981-8389-74dd-807d-a2e739527a46',1],['shimekiri','締め切り前夜は5分だけ','https://official.mootoon.ai/episodes/01a20d65-3462-720d-9f89-cf506edcf906'],['niji','虹の野原で、きみを待つ','https://official.mootoon.ai/episodes/01a20d63-42bd-75ed-b1e7-d3729781dc2b'],['dainoichiji','大の一字','https://official.mootoon.ai/episodes/01a20d62-2ddc-73d1-9642-df1697e6ec5e'],['kawara','河原の拳','https://official.mootoon.ai/episodes/01a20d60-e879-72d7-84cd-d780440a25d6'],['yamaaruki','やまあるき','https://official.mootoon.ai/episodes/01a1f8cd-4f6c-7024-801c-48f1e9be5bff'],['kouya','荒野の手合わせ','https://official.mootoon.ai/episodes/01a1f24f-c74e-73a7-b92d-d4ad37be6b75'],['bestadvice','BEST ADVICE I EVER GOT','https://official.mootoon.ai/episodes/01a1c858-7305-7146-bd68-e654e54a2be6'],['hajimari','ここは はじまりの むらです','https://official.mootoon.ai/episodes/01a1c856-8fd8-72da-896e-75a2eeb223aa'],['kesanaide','けさないで','https://official.mootoon.ai/episodes/01a1c855-3f35-73c0-9b0b-bb6bbcbac330'],['jusandanme','十三段目','https://official.mootoon.ai/episodes/01a1c852-60a4-71b3-b5f4-0906e8affe9a'],['obaachan','おばあちゃんのスマホ','https://official.mootoon.ai/episodes/01a17817-77ec-76f8-bb01-541554a703ef'],['goh','疾風拳のゴウ','https://official.mootoon.ai/episodes/01a161da-4f81-7625-8207-440652ec2fe3'],['onigawara','風紀委員・鬼瓦さんは見逃さない','https://official.mootoon.ai/episodes/01a161d7-ea71-75d1-949f-687b17621fc8'],['tananoura','棚の裏','https://official.mootoon.ai/episodes/01a161d4-0aa9-70c9-b78d-f4d605c14285'],['takkyu','卓球部、声だけは全国レベル','https://official.mootoon.ai/episodes/01a161d1-6a69-7690-a47e-b7ce5b7c4423'],['yurujisui','ゆる自炊はじめました','https://official.mootoon.ai/episodes/01a15d59-394c-766b-b8df-6e999ddb2d88'],['omochi','おもちのベッド','https://official.mootoon.ai/episodes/01a15d57-85c7-7727-9477-85fd28dd3bbe'],['tsuki','月のかけら','https://official.mootoon.ai/episodes/01a15d55-7b90-7512-a794-aaccffe3d5dc'],['harapeko','はらぺこ鬼と三つめのおにぎり','https://official.mootoon.ai/episodes/01a15d53-9ab4-71ac-ba0b-ed483980a2aa'],['kyounosora','今日の空、何点？','https://official.mootoon.ai/episodes/01a156b0-b734-778f-b1e6-d8cb540bd1b4']];
 const shelf=document.getElementById('shelf'), url='https://official.mootoon.ai/authors/masao_studio';
-shelf.innerHTML=works.map(([id,t,u])=>`<a href="${u||url}"><img class="cv" src="assets/manga/${id}.webp" alt="" loading="lazy" width="300" height="400"><b>${t}</b></a>`).join('');
+shelf.innerHTML=works.map(([id,t,u,nw])=>`<a href="${u||url}">${nw?'<span class="nw">New!</span>':''}<img class="cv" src="assets/manga/${id}.webp" alt="" loading="lazy" width="300" height="400"><b>${t}</b></a>`).join('');
 const step=()=>shelf.firstElementChild?shelf.firstElementChild.getBoundingClientRect().width+14:150;
 document.getElementById('prev').addEventListener('click',()=>{shelf.scrollBy({left:-step()*2,behavior:'smooth'});tone(660,620,.06,'triangle',.05)});
 document.getElementById('nextb').addEventListener('click',()=>{shelf.scrollBy({left:step()*2,behavior:'smooth'});tone(660,720,.06,'triangle',.05)});
@@ -354,25 +350,7 @@ gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 const closeLb=()=>{lb.classList.remove('open');tone(700,500,.07,'triangle',.05)};
 lb.addEventListener('click',closeLb);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
-const listen=document.getElementById('listen'), mv=document.getElementById('mv'), vid=document.getElementById('vid');
-vid.addEventListener('play',()=>{songOn=true;bgmStop()});
-['pause','ended'].forEach(ev=>vid.addEventListener(ev,()=>{songOn=false;bgmPlay()}));
-listen.addEventListener('click',()=>{const open=mv.hidden;mv.hidden=!open;listen.setAttribute('aria-expanded',String(open));
-  if(open){pop();listen.lastChild.textContent='とじる'}else{vid.pause();listen.lastChild.textContent='歌をきいてみる'}});
-const G=[['raiders','スプラトゥーン レイダース'],['mariomaker2','スーパーマリオメーカー2'],['pikmin4','ピクミン4'],['dqm3','ドラゴンクエストモンスターズ3'],['sumikkopark','すみっコぐらし すみっコパークへようこそ'],['famicomwc','ファミコン世界大会'],['apex','Apex Legends'],['leafgreen','ポケットモンスター リーフグリーン'],['torneko','トルネコの大冒険'],['dq7r','ドラゴンクエストVII Reimagined'],['atsumori','あつまれ どうぶつの森'],['airrider','カービィのエアライダー'],['inazuma','イナズマイレブン 英雄たちのヴィクトリーロード'],['suika-planet','スイカゲーム ぷらねっと'],['dq12','ドラゴンクエストI&II'],['chigauhoshi','違う星のぼくら'],['galaxy2','スーパーマリオギャラクシー2'],['mkworld','マリオカート ワールド'],['suika','スイカゲーム'],['mario3dcol','スーパーマリオ 3Dコレクション'],['asobi51','世界のアソビ大全51'],['mhrise','モンスターハンターライズ'],['momotetsu','桃太郎電鉄'],['splat2','スプラトゥーン2'],['mhxx','モンスターハンターダブルクロス'],['hff','Human Fall Flat'],['fortnite','フォートナイト'],['yomawari','夜廻と深夜廻'],['3dworld','スーパーマリオ 3Dワールド + フューリーワールド'],['gourmetfes','カービィのグルメフェス'],['chigaufuyu','違う冬のぼくら'],['wonder','スーパーマリオブラザーズ ワンダー'],['mpss','マリオパーティ スーパースターズ'],['fallguys','Fall Guys'],['overcooked2','Overcooked! 2'],['corpse','コープスパーティー Blood Covered'],['doraemon','ドラえもんのどら焼き屋さん物語'],['sumikkotown','すみっコぐらし あつまれ!すみっコタウン'],['supermarioparty','スーパー マリオパーティ'],['puyotetris','ぷよぷよテトリスS'],['fzero99','F-ZERO 99'],['tetris99','テトリス99'],['smash','大乱闘スマッシュブラザーズ SPECIAL'],['dq11s','ドラゴンクエストXI S'],['supermomotetsu','スーパー桃太郎電鉄'],['mario35','スーパーマリオブラザーズ35'],['obakeidoro','オバケイドロ!'],['sword','ポケットモンスター ソード'],['shiningpearl','ポケットモンスター シャイニングパール'],['luigi3','ルイージマンション3'],['sumikkomovie','映画すみっコぐらし ゲームであそぼう!絵本の世界'],['tennisace','マリオテニス エース'],['xenoverse2','ドラゴンボール ゼノバース2'],['kinopio','進め!キノピオ隊長'],['sumikkoschool','すみっコぐらし 学校生活はじめるんです'],['newmariou','New スーパーマリオブラザーズ U デラックス'],['letsgo','ポケットモンスター Let\'s Go! ピカチュウ'],['odyssey','スーパーマリオ オデッセイ']];
-const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tileHtml=([id,t],dup)=>`<button class="tile${id?'':' txt'}" data-t="${esc(t)}"${dup?' aria-hidden="true" tabindex="-1"':''} aria-label="${esc(t)}">${id?`<img src="assets/games/${id}.webp" alt="" loading="lazy">`:esc(t)}</button>`;
-const rows=[[],[],[]];G.forEach((g,i)=>rows[i%3].push(g));
-document.getElementById('case').innerHTML=rows.map((r,i)=>`<div class="srow${i===1?' rev':''}" style="--d:${[70,84,64][i]}s"><div class="track">${r.map(g=>tileHtml(g,false)).join('')}${r.map(g=>tileHtml(g,true)).join('')}</div></div><div class="board"></div>`).join('');
-document.getElementById('letter').innerHTML=`<b>${G.length}<small>本</small></b>`;
-const env=document.getElementById('env'), sh=document.getElementById('shelf2'), now=document.getElementById('now');
-const setShelf=open=>{env.classList.toggle('open',open);env.setAttribute('aria-expanded',String(open));
-  if(open){pop();setTimeout(()=>{sh.classList.add('open');setTimeout(()=>sh.scrollIntoView({behavior:'smooth',block:'nearest'}),350)},550)}
-  else{sh.classList.remove('open');now.textContent='';tone(700,500,.07,'triangle',.05)}};
-env.addEventListener('click',()=>setShelf(!env.classList.contains('open')));
-document.getElementById('close2').addEventListener('click',()=>{setShelf(false);env.scrollIntoView({behavior:'smooth',block:'center'})});
-document.getElementById('case').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;now.textContent=b.dataset.t;tone(1046,1100,.08,'sine',.05);
-  const r=b.closest('.srow');r.classList.add('hold');clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove('hold'),2500)});
+
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fea247b8dc6c4b93bf67dadf300d0037"}'></script><!-- End Cloudflare Web Analytics -->
